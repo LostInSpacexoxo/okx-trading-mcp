@@ -1,0 +1,47 @@
+{
+  "name": "okx-trading-mcp",
+  "version": "0.1.0",
+  "description": "OKX spot and USDT linear swap market data and guarded limit orders over MCP",
+  "mcpName": "io.github.LostInSpacexoxo/okx-trading-mcp",
+  "repository": "github:LostInSpacexoxo/okx-trading-mcp",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "okx-trading-mcp": "dist/cli.js"
+  },
+  "exports": {
+    "types": "./dist/index.d.ts",
+    "import": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "server.json"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc && node -e \"require('node:fs').chmodSync('dist/cli.js', 0o755)\"",
+    "lint": "prettier --check .",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "test:live": "node scripts/live.mjs",
+    "verify:package": "node scripts/verify-package.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "decimal.js": "10.6.0",
+    "okx-api": "3.4.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "prettier": "3.10.3",
+    "typescript": "5.9.3"
+  },
+  "overrides": {
+    "okx-api": {
+      "axios": "1.23.0"
+    }
+  }
+}
