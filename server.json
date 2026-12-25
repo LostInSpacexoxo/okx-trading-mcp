@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.LostInSpacexoxo/okx-trading-mcp",
+  "description": "OKX spot and linear swap data, slippage estimates and guarded limit orders.",
+  "repository": {
+    "url": "https://github.com/LostInSpacexoxo/okx-trading-mcp",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "okx-trading-mcp",
+      "version": "0.1.0",
+      "transport": { "type": "stdio" }
+    }
+  ]
+}
