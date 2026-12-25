@@ -126,4 +126,23 @@ The optional keyless probe contacts public OKX market-data endpoints over both M
 OKX_MCP_LIVE_DATA=1 npm run test:live
 ```
 
+## Verified live output
+
+Real keyless MCP session run on 2026-12-25 against OKX public endpoints over both stdio and Streamable HTTP (`OKX_MCP_LIVE_DATA=1 npm run test:live` passed on both transports, plus direct tool calls):
+
+```json
+// stdio tools/list -> 12 tools
+// stdio get_okx_ticker { "symbol": "BTC/USDT" }
+{"instId":"BTC-USDT","ts":"1798233766370","last":"49486","bid":"49496.7","ask":"49496.8","mid":"49496.75","vol24h":"11633.86655269","volCcy24h":"578180326.918920251"}
+
+// stdio get_okx_funding_and_oi { "symbol": "BTC-USDT-SWAP" }
+{"instId":"BTC-USDT-SWAP","fundingRate":"0.0000202431110203","nextFundingRate":null,"fundingTime":"1798243200000","nextFundingTime":"1798272000000","annualizedCarryPct":"2.21662065672285","oiContracts":"3485147.47000001933","oiBase":"34851.4747000001933","oiUsd":"1723722572.33477956044403","markPx":"49465.3","indexPx":"49490.3"}
+
+// stdio place_okx_order (dryRun default) { "symbol": "BTC/USDT", "side": "buy", "price": "50000", "size": "0.0001" }
+{"dryRun":true,"payload":{"instId":"BTC-USDT","tdMode":"cash","ordType":"limit","side":"buy","px":"50000","sz":"0.0001","clOrdId":"53660d3a7fb54d82a8e6a39583cf1070"},"notionalQuote":"5","guardNotionalUsd":"5","openTracked":0,"maxOpenOrders":5,"maxNotionalUsd":"100"}
+
+// http get_okx_ticker { "symbol": "ETH-USDT-SWAP" }
+{"instId":"ETH-USDT-SWAP","ts":"1798233767969","last":"1575","bid":"1574.99","ask":"1575","mid":"1574.995","vol24h":"35402398.29","volCcy24h":"3540239.829"}
+```
+
 [MIT license](LICENSE)
