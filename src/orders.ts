@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import type { OrderRequest } from "okx-api";
+import { isOKXAPIError, type OrderRequest } from "okx-api";
 import { ToolError, first } from "./errors.js";
 import { Exchange } from "./exchange.js";
 import { D, positive, roundOrder } from "./market.js";
@@ -138,7 +138,23 @@ export class Orders {
           await this.exchange.sdk.submitOrder(plan.payload),
           "order acknowledgement",
         );
-      } catch {
+      } catch (error) {
+        // Definitive per-order parameter / balance rejections release the slot.
+        // OKX also reports timeouts as API errors, so unknown codes stay pending.
+        const row =
+          isOKXAPIError(error) && Array.isArray(error.data)
+            ? error.data[0]
+            : undefined;
+        if (
+          row?.clOrdId === clOrdId &&
+          ["51000", "51001", "51008"].includes(row.sCode)
+        ) {
+          await this.journal.append({ ...intent, status: "rejected" });
+          throw new ToolError(
+            "ORDER_REJECTED",
+            "OKX rejected the order (code " + row.sCode + ").",
+          );
+        }
         throw uncertain();
       }
       if (
