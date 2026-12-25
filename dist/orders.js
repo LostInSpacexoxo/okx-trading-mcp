@@ -66,7 +66,7 @@ export class Orders {
             throw new ToolError("INVALID_ORDER", r.warnings.join(" "));
         const ticker = first(await ex.sdk.getTicker({ instId: i.instId }), "valuation ticker");
         const valuationPrice = D.max(r.price, positive(ticker.bidPx));
-        const usdRate = i.quote === "USDT"
+        const usdRate = i.quote === "USD" || i.quote === "USDT"
             ? new D(1)
             : positive(first(await ex.sdk.getTicker({ instId: i.quote + "-USDT" }), "USDT conversion ticker").askPx);
         const usd = valuationPrice.mul(r.baseSize).mul(usdRate);

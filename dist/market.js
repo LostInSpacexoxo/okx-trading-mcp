@@ -45,7 +45,11 @@ export function positive(value) {
     return number;
 }
 function factor(i) {
-    return positive(i.ctVal ?? "1");
+    if (i.instType === "SPOT")
+        return new D(1);
+    if (!i.ctVal)
+        throw new ToolError("INVALID_DATA", "Swap contract value is missing.");
+    return positive(i.ctVal);
 }
 export function roundOrder(i, p) {
     const tick = positive(i.tickSz), lot = positive(i.lotSz);

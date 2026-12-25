@@ -159,3 +159,23 @@ test("a confirmed balance rejection releases its slot", async (t) => {
   f.control.reject = false;
   await f.api.place(order, false);
 });
+test("values non-dollar spot quotes and applies the cap at the exact rounded boundary", async (t) => {
+  const f = await setup(t);
+  const exact = await f.api.place(
+    { ...order, price: "100.049", size: "1.00099" },
+    true,
+  );
+  assert.equal(exact.guardNotionalUsd, "100");
+  await assert.rejects(
+    f.api.place({ ...order, price: "100.05", size: "1" }, true),
+    { code: "NOTIONAL_CAP" },
+  );
+  const cross = { symbol: "ETH/BTC", side: "buy", price: "100", size: "0.009" };
+  const plan = await f.api.place(cross, true);
+  assert.equal(plan.notionalQuote, "0.9");
+  assert.equal(plan.guardNotionalUsd, "90.9");
+  await assert.rejects(f.api.place({ ...cross, size: "0.01" }, false), {
+    code: "NOTIONAL_CAP",
+  });
+  assert.equal(f.writes().length, 0);
+});

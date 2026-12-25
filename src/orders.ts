@@ -80,7 +80,7 @@ export class Orders {
     );
     const valuationPrice = D.max(r.price, positive(ticker.bidPx));
     const usdRate =
-      i.quote === "USDT"
+      i.quote === "USD" || i.quote === "USDT"
         ? new D(1)
         : positive(
             first(

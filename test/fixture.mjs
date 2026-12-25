@@ -63,6 +63,7 @@ export async function fixture() {
       case "/api/v5/public/instruments": {
         const universe = [
           spot,
+          { ...spot, instId: "ETH-BTC", baseCcy: "ETH", quoteCcy: "BTC" },
           swap,
           { ...swap, instId: "BTC-USD-SWAP", ctType: "inverse" },
           { ...swap, instId: "BTC-USDC-SWAP", settleCcy: "USDC" },
